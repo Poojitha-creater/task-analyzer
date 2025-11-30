@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Task Analyzer - Frontend</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Smart Task Analyzer</h1>
+
+    <!-- Input Section -->
+    <section id="input-section" class="card">
+      <h2>Add task</h2>
+      <form id="task-form">
+        <div class="row">
+          <input id="title" placeholder="Title" required />
+          <input id="due_date" type="date" required />
+        </div>
+        <div class="row">
+          <input id="estimated_hours" type="number" min="0" step="0.5" placeholder="Estimated hours" required />
+          <input id="importance" type="number" min="1" max="10" placeholder="Importance (1-10)" required />
+        </div>
+        <div class="row">
+          <input id="dependencies" placeholder="Dependencies (comma-separated IDs)" />
+        </div>
+        <div class="row actions">
+          <button type="submit">Add task</button>
+          <button id="clear-tasks" type="button">Clear all</button>
+        </div>
+      </form>
+
+      <h3>Or paste JSON array (bulk)</h3>
+      <textarea id="bulk-json" placeholder='[{"title":"Fix bug","due_date":"2025-11-30","estimated_hours":2,"importance":8,"dependencies":[]} ]'></textarea>
+      <div class="row actions">
+        <button id="load-json">Load JSON</button>
+        <select id="strategy">
+          <option value="smart">Smart Balance</option>
+          <option value="fast">Fastest Wins</option>
+          <option value="impact">High Impact</option>
+          <option value="deadline">Deadline Driven</option>
+        </select>
+        <button id="analyze" class="primary">Analyze Tasks</button>
+      </div>
+    </section>
+
+    <!-- Output Section -->
+    <section id="output-section" class="card">
+      <h2>Results</h2>
+      <div id="controls" class="row small">
+        <button id="suggest">Get Top 3 Suggest (from backend)</button>
+        <label id="status" class="muted">Idle</label>
+      </div>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
